@@ -378,12 +378,22 @@ h1,h2,h3,strong,b{font-weight:600}h1,h2{font-size:20px;line-height:24px}h3{font-
 
 
 
-/* iPhone app mode: the 375x812 artboard fills the screen, real iOS status bar and home indicator are used */
+/* iPhone app mode: the artboard fills the screen, real iOS status bar and home indicator are used */
 html{touch-action:manipulation}
 html,body{overscroll-behavior:none}
 html.app,html.app body{background:#ecf6f5}
-html.app #phone{border-radius:0}
+html.app #phone{border-radius:0;width:var(--pw,375px);height:var(--ph,812px)}
 html.app .indicator{display:none}
+/* the artboard is wider/taller than 375x812 in app mode, so fixed-size blocks stretch with it */
+html.app .split-tabs{width:auto;right:16px}
+html.app .sheet{width:auto;right:8px}
+html.app .tab-grid{grid-template-columns:repeat(2,minmax(0,1fr));height:calc(599px + var(--x,0px))}
+html.app .tab-grid .thumb{width:auto}
+html.app .application-list{height:calc(709px + var(--x,0px));mask-image:linear-gradient(to bottom,#000 0,#000 calc(598px + var(--x,0px)),transparent calc(661px + var(--x,0px)));-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(598px + var(--x,0px)),transparent calc(661px + var(--x,0px)))}
+html.app .files,html.app .software,html.app .store-details{height:calc(709px + var(--x,0px))}
+html.app .web-list,html.app .projects,html.app .web-frame{height:calc(565px + var(--x,0px))}
+html.app .phone-app-content{height:calc(705px + var(--x,0px))}
+html.app .metric svg{width:100%;height:auto}
 </style>
 <!-- Open Sans licence
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
@@ -1512,12 +1522,17 @@ function fit(){
     // Width defines the scale; height is remembered so the keyboard does not shrink the layout.
     if(fit.w!==innerWidth){fit.w=innerWidth;fit.h=0}
     fit.h=Math.max(fit.h||0,innerHeight);
-    const STATUS=47,visible=812-STATUS;
-    let scale=innerWidth/375;
-    if(visible*scale>fit.h*1.01)scale=fit.h/visible;
-    phone.style.left=Math.floor((innerWidth-375*scale)/2)+'px';
+    // ZOOM < 1 makes tiles and icons a bit smaller; the artboard grows to keep filling the screen.
+    const ZOOM=+(new URLSearchParams(location.search).get('zoom'))||0.9;
+    const STATUS=47;
+    let scale=innerWidth/375*ZOOM;
+    const pw=innerWidth/scale, ph=fit.h/scale+STATUS;
+    phone.style.left='0px';
     phone.style.top=Math.round(-STATUS*scale)+'px';
     phone.style.setProperty('--scale',scale);
+    phone.style.setProperty('--pw',pw+'px');
+    phone.style.setProperty('--ph',ph+'px');
+    phone.style.setProperty('--x',(ph-812)+'px');
     return;
   }
   const scale=Math.min(innerWidth/375,innerHeight/812,innerWidth<=510?1.32:1);
