@@ -1,6 +1,6 @@
 {
-  "name": "WorkSpace mobile",
-  "short_name": "WorkSpace",
+  "name": "Workspace",
+  "short_name": "Workspace",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

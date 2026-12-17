@@ -1,5 +1,5 @@
 // Offline cache for the WorkSpace prototype: everything is local, so cache-first is enough.
-const CACHE = 'workspace-proto-v7';
+const CACHE = 'workspace-proto-v8';
 const FILES = ['./', './index.html', './manifest.webmanifest', './ws-icon2-180.png', './ws-icon2-192.png', './ws-icon2-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
