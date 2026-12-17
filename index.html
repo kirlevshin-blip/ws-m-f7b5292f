@@ -640,6 +640,8 @@ h1,h2,h3,strong,b{font-weight:600}h1,h2{font-size:20px;line-height:24px}h3{font-
 /* iPhone app mode: the artboard fills the screen, real iOS status bar and home indicator are used */
 /* bottom menu: equal item widths in every section, so the bar does not shift between sections */
 .dock .dock-item,.dock .dock-item.on,.dock.active-home .on{flex:1 1 0;min-width:0}
+/* filter counters: the line box was taller than the 16px pill, so the digit sat low */
+.chip span{line-height:16px;font-variant-numeric:tabular-nums}
 html{touch-action:manipulation}
 html,body{overscroll-behavior:none}
 html.app,html.app body{background:#ecf6f5}
