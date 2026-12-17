@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="WorkSpace">
   <meta name="format-detection" content="telephone=no">
-  <link rel="apple-touch-icon" href="ws-icon-180.png">
+  <link rel="apple-touch-icon" href="ws-icon2-180.png">
   <link rel="manifest" href="manifest.webmanifest">
   <title>Workspace · Главная</title>
   <meta name="description" content="Интерактивный мобильный прототип Workspace">
@@ -1757,7 +1757,7 @@ function fit(){
     if(fit.w!==innerWidth){fit.w=innerWidth;fit.h=0}
     fit.h=Math.max(fit.h||0,innerHeight);
     // ZOOM < 1 makes tiles and icons a bit smaller; the artboard grows to keep filling the screen.
-    const ZOOM=+(new URLSearchParams(location.search).get('zoom'))||1;
+    const ZOOM=+(new URLSearchParams(location.search).get('zoom'))||0.85;
     const STATUS=47;
     let scale=innerWidth/375*ZOOM;
     const pw=innerWidth/scale, ph=fit.h/scale+STATUS;
